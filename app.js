@@ -564,7 +564,7 @@ function adminEdit(n, fresh) {
     .join("")}</div>
   <div class="row"><div><label for="f_water">${FIELDS[6][1]}</label><input id="f_water" value="${esc(
     draft.water
-  )}" oninput="draft.water=this.value"></div><div><label for="f_pin">PIN ໃໝ່</label><input id="f_pin" inputmode="numeric" maxlength="6" placeholder="ປ່ອຍວ່າງ = ບໍ່ປ່ຽນ" value="${esc(
+  )}" oninput="draft.water=this.value"></div><div><label for="f_pin">PIN ໃໝ່</label><input id="f_pin" inputmode="numeric" maxlength="15" placeholder="ປ່ອຍວ່າງ = ບໍ່ປ່ຽນ" value="${esc(
     draft.pin
   )}" oninput="draft.pin=this.value"></div></div>
   <div class="row"><div><label for="f_since">ວັນເຂົ້າພັກ</label><input id="f_since" type="date" value="${esc(
@@ -593,7 +593,7 @@ function adminSave(n) {
   const ok = act("editTenant", {
     n,
     f,
-    pin: String(draft.pin || "").trim(),
+    pin: String(draft.pin || "").replace(/\D/g, ""),
     since: draft.since,
     rent: draft.rent,
     due: draft.due,
@@ -632,7 +632,7 @@ function moveIn(n) {
   $("dlg").innerHTML = `<h2>ເພີ່ມຜູ້ເຊົ່າ · ຫ້ອງ ${esc(n)}</h2><p class="mute">ສາມາດແກ້ໄຂຂໍ້ມູນເພີ່ມເຕີມໄດ້ພາຍຫຼັງ.</p>
   <label for="mi_n">ຊື່ ແລະ ນາມສະກຸນ</label><input id="mi_n" autocomplete="off">
   <div class="row"><div><label for="mi_dob">ວັນເດືອນປີເກີດ</label><input id="mi_dob" type="date"></div><div><label for="mi_p">ເບີໂທ</label><input id="mi_p" inputmode="tel" autocomplete="off"></div></div>
-  <div class="row"><div><label for="mi_s">ວັນເລີ່ມເຂົ້າພັກ</label><input id="mi_s" type="date" value="${today}" onchange="prorateHint('${n}')"></div><div><label for="mi_pin">ລະຫັດ PIN (4-6 ຕົວເລກ)</label><input id="mi_pin" inputmode="numeric" maxlength="6" value="${DEFAULT_PIN}"></div></div>
+  <div class="row"><div><label for="mi_s">ວັນເລີ່ມເຂົ້າພັກ</label><input id="mi_s" type="date" value="${today}" onchange="prorateHint('${n}')"></div><div><label for="mi_pin">ລະຫັດ PIN</label><input id="mi_pin" inputmode="numeric" maxlength="15" placeholder="ປ່ອຍວ່າງ = ໃຊ້ເບີໂທ"></div></div>
   <label for="mi_d">ເງິນມັດຈຳ (ກີບ)</label><input id="mi_d" inputmode="numeric" value="${r.rent}">
   <label class="check" style="margin-top:10px"><input type="checkbox" id="mi_pr" checked onchange="prorateHint('${n}')"><span>ເດືອນທຳອິດ ຄິດຄ່າເຊົ່າຕາມຈຳນວນມື້ທີ່ພັກ</span></label>
   <div class="mute" id="mi_ph"></div>
@@ -1286,7 +1286,8 @@ async function doLogin() {
   if (loggingIn) return;
   const mode = loginMode;
   const a = $("lg1").value.trim();
-  const b = $("lg2").value;
+  // A tenant's PIN may be their phone number: ignore spaces or dashes typed in it.
+  const b = mode === "tenant" ? $("lg2").value.replace(/\D/g, "") : $("lg2").value;
   if (!a) {
     toast(mode === "tenant" ? "ກະລຸນາເລືອກຫ້ອງ" : "ກະລຸນາໃສ່ຊື່ຜູ້ໃຊ້");
     return;

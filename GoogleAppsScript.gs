@@ -12,7 +12,7 @@
  * 5. Log in as admin (first time: admin / admin123) and change the password at once.
  */
 
-var LOGIC_V = "a8c0e4a703"; // version of logic.js below (the app checks it)
+var LOGIC_V = "e53045a7eb"; // version of logic.js below (the app checks it)
 
 /* ==========================================================================
    0. Shared Rules — runs in the app AND in Google Apps Script (copied into
@@ -24,7 +24,9 @@ var LOGIC_V = "a8c0e4a703"; // version of logic.js below (the app checks it)
 const RENT = 3500000;
 const GARBAGE = 80000; // fixed monthly garbage fee (kip)
 const MAX_ROOMS = 50;
-const DEFAULT_PIN = "1234"; // used when the admin adds a tenant without choosing a PIN
+const DEFAULT_PIN = "1234"; // used when the admin adds a tenant with no PIN and no phone number
+// A tenant's PIN: 4 digits up to a full phone number.
+const PIN_RE = /^\d{4,15}$/;
 
 const FIELDS = [
   ["name", "ຊື່ ແລະ ນາມສະກຸນ"],
@@ -401,9 +403,11 @@ const Logic = (function () {
     if (!r) fail("ບໍ່ພົບຫ້ອງ");
     if (r.t) fail("ຫ້ອງນີ້ມີຜູ້ເຊົ່າແລ້ວ");
     const name = text(a.name, 100);
-    const pin = String(a.pin || DEFAULT_PIN);
+    // No PIN chosen: the tenant's phone number (digits only) is their PIN.
+    const phoneDigits = text(a.phone, 40).replace(/\D/g, "");
+    const pin = String(a.pin || (phoneDigits.length >= 4 ? phoneDigits : DEFAULT_PIN));
     if (!name) fail("ກະລຸນາໃສ່ຊື່");
-    if (!/^\d{4,6}$/.test(pin)) fail("PIN ຕ້ອງມີ 4-6 ຕົວເລກ");
+    if (!PIN_RE.test(pin)) fail("PIN ຕ້ອງມີ 4-15 ຕົວເລກ");
     const since = isDate(a.since) ? a.since : ctx.today;
     r.t = {
       name: name,
@@ -466,7 +470,7 @@ const Logic = (function () {
     if (!name) fail("ກະລຸນາໃສ່ຊື່");
     if (!rent) fail("ກະລຸນາໃສ່ຄ່າເຊົ່າທີ່ຖືກຕ້ອງ");
     const pin = String(a.pin || "");
-    if (pin && !/^\d{4,6}$/.test(pin)) fail("PIN ຕ້ອງມີ 4-6 ຕົວເລກ");
+    if (pin && !PIN_RE.test(pin)) fail("PIN ຕ້ອງມີ 4-15 ຕົວເລກ");
     FIELDS.forEach(x => (r.t[x[0]] = text(f[x[0]])));
     r.t.name = name;
     if (f.photo !== undefined && f.photo !== r.t.photo) {
