@@ -8,7 +8,7 @@
      sees a new sw.js, downloads the new files in the background and then hands over;
      the app reloads itself into the new version when it is safe (see app.js).
    - Google Sheet requests (another origin) are never touched. */
-const CACHE = "hongthaew-1693aa061a";
+const CACHE = "hongthaew-98fb504f04";
 const FONTS = "hongthaew-fonts";
 const SHELL = [
   "./",
@@ -21,7 +21,7 @@ const SHELL = [
   "logic.js?v=e53045a7eb",
   "config.js?v=f3d7405bcc",
   "store.js?v=1c57dcc507",
-  "i18n.js?v=76437c1508",
+  "i18n.js?v=51c6c583e2",
   "app.js?v=35e87c683b"
 ];
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];

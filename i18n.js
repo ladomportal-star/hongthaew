@@ -12,6 +12,7 @@
    ========================================================================== */
 const EN = {
   // Long sentences and phrases
+  "ລະບົບຈັດການຫ້ອງແຖວ": "Row-house management",
   "ລະບົບຈັດການຫ້ອງແຖວ ແລະ ຊຳລະຄ່າເຊົ່າແຕ່ລະເດືອນ": "Row-house management and monthly rent payments",
   "ສະລິບການຊຳລະ ແລະ ການປ່ຽນແປງໂປຣໄຟລ໌ຈາກຜູ້ເຊົ່າ ຈະສະແດງຢູ່ບ່ອນນີ້ເພື່ອກວດສອບ": "Payment slips and profile changes from tenants will show here for review",
   "ການລຶບຈະລົບຂໍ້ມູນຜູ້ເຊົ່າ ແລະ ປະຫວັດການຊຳລະທັງໝົດ ແລະ ບໍ່ສາມາດກູ້ຄືນໄດ້": "Deleting removes the tenant's details and all payment history, and cannot be undone",
