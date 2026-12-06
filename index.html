@@ -18,13 +18,14 @@
   <!-- Font loads without blocking the first screen; the system font shows until it arrives. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css?v=128309bd99">
+  <link rel="stylesheet" href="styles.css?v=27fee60e1f">
 </head>
 <body>
   <header>
     <div class="logo" aria-hidden="true"><img src="icon-192.png" alt=""></div>
     <h1>ຫ້ອງແຖວ🪿<small id="sub"></small></h1>
     <span id="syncBadge" class="badge" style="display:none;cursor:pointer" onclick="if(role==='admin')sheetDlg()"></span>
+    <button id="langBtn" class="btn notranslate" type="button" onclick="setLang(uiLang === 'en' ? 'lo' : 'en')">EN</button>
     <button id="lo" class="btn" style="display:none;min-height:38px;padding:6px 14px;background:var(--seg);color:var(--head-ink)" onclick="logout()">ອອກຈາກລະບົບ</button>
     <div class="seg" role="tablist" aria-label="ສະຫຼັບບົດບາດ">
       <button id="rt" onclick="setRole('tenant')">ຜູ້ເຊົ່າ</button>
@@ -39,6 +40,7 @@
   <script src="logic.js?v=e53045a7eb"></script>
   <script src="config.js?v=f3d7405bcc"></script>
   <script src="store.js?v=1c57dcc507"></script>
-  <script src="app.js?v=71d9e67b69"></script>
+  <script src="i18n.js?v=d6e1c8ad32"></script>
+  <script src="app.js?v=35e87c683b"></script>
 </body>
 </html>

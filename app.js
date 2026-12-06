@@ -1203,7 +1203,9 @@ function payList(month) {
 function vLogin() {
   const t = loginMode === "tenant";
   const tb = (k, l) => `<button class="btn ${loginMode === k ? "" : "ghost"}" onclick="loginMode='${k}';render()">${l}</button>`;
-  return `<div class="login-brand"><div class="logo"><img src="icon-192.png" alt=""></div><h1>ຫ້ອງແຖວ🪿</h1></div><div class="card" style="max-width:420px;margin:0 auto;padding:22px"><h2 style="text-align:center;margin-top:0">ເຂົ້າສູ່ລະບົບ</h2><div class="row" style="margin-bottom:6px">${tb(
+  return `<div class="login-lang"><button type="button" class="btn ghost notranslate" onclick="setLang(uiLang === 'en' ? 'lo' : 'en')">🌐 ${
+    uiLang === "en" ? "ພາສາລາວ" : "English"
+  }</button></div><div class="login-brand"><div class="logo"><img src="icon-192.png" alt=""></div><h1>ຫ້ອງແຖວ🪿</h1></div><div class="card" style="max-width:420px;margin:0 auto;padding:22px"><h2 style="text-align:center;margin-top:0">ເຂົ້າສູ່ລະບົບ</h2><div class="row" style="margin-bottom:6px">${tb(
     "tenant",
     "ຜູ້ເຊົ່າ"
   )}${tb("admin", "ແອດມິນ")}</div>

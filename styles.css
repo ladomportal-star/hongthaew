@@ -153,6 +153,33 @@ header small {
   font-size: 12px;
 }
 
+/* Language switch on the login page */
+.login-lang {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 420px;
+  margin: 0 auto 4px;
+}
+
+.login-lang .btn {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 13px;
+  width: auto;
+}
+
+/* Language switch (EN / ລາວ) */
+header #langBtn {
+  min-height: 38px;
+  min-width: 44px;
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-size: 13px;
+}
+
 header #lo {
   background: transparent !important;
   color: var(--ink) !important;
